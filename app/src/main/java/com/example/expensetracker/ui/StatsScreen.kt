@@ -46,12 +46,12 @@ fun StatsScreen(vm: ExpenseViewModel) {
                     if (cats.isEmpty()) {
                         Text("Chưa có dữ liệu", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     } else {
-                        val total = cats.sumOf { it.total }.toFloat()
+                        val total = cats.sumOf { it.total }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Canvas(modifier = Modifier.size(140.dp)) {
                                 var startAngle = -90f
                                 cats.forEachIndexed { i, c ->
-                                    val sweep = (c.total / total) * 360f
+                                    val sweep = (c.total / total * 360.0).toFloat()
                                     drawArc(
                                         color = CATEGORY_COLORS[i % CATEGORY_COLORS.size],
                                         startAngle = startAngle,
