@@ -137,6 +137,6 @@ fun RecurringScreen(vm: ExpenseViewModel, onBack: () -> Unit) {
                 }) { Text("Lưu") }
             },
             dismissButton = { TextButton(onClick = { showAdd = false }) { Text("Hủy") } }
-        }
+        )
     }
 }
